@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit' if patient else 'Add' }} Patient</h1>
+<form method="post" class="form">
+    <label>Name<input type="text" name="name" value="{{ patient.name if patient else '' }}" required></label>
+    <label>Age<input type="number" name="age" value="{{ patient.age if patient else '' }}"></label>
+    <label>Gender
+        <select name="gender">
+            <option value="Male" {{ 'selected' if patient and patient.gender == 'Male' }}>Male</option>
+            <option value="Female" {{ 'selected' if patient and patient.gender == 'Female' }}>Female</option>
+            <option value="Other" {{ 'selected' if patient and patient.gender == 'Other' }}>Other</option>
+        </select>
+    </label>
+    <label>Phone<input type="text" name="phone" value="{{ patient.phone if patient else '' }}"></label>
+    <label>Address<input type="text" name="address" value="{{ patient.address if patient else '' }}"></label>
+    <button type="submit" class="btn">Save</button>
+</form>
+{% endblock %}

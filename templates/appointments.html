@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Appointments</h1>
+<a class="btn" href="{{ url_for('add_appointment') }}">+ Book Appointment</a>
+<table>
+    <tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.appointment_date }}</td>
+        <td>{{ a.patient_name }}</td>
+        <td>{{ a.doctor_name }}</td>
+        <td>{{ a.reason or '-' }}</td>
+        <td>
+            <form method="post" action="{{ url_for('update_status', appointment_id=a.id) }}">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="Scheduled" {{ 'selected' if a.status=='Scheduled' }}>Scheduled</option>
+                    <option value="Completed" {{ 'selected' if a.status=='Completed' }}>Completed</option>
+                    <option value="Cancelled" {{ 'selected' if a.status=='Cancelled' }}>Cancelled</option>
+                </select>
+            </form>
+        </td>
+        <td>
+            <form method="post" action="{{ url_for('delete_appointment', appointment_id=a.id) }}" onsubmit="return confirm('Cancel/delete this appointment?');">
+                <button type="submit" class="link-btn">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No appointments yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

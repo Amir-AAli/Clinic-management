@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+    <div class="card"><h2>{{ stats.patients }}</h2><p>Patients</p></div>
+    <div class="card"><h2>{{ stats.doctors }}</h2><p>Doctors</p></div>
+    <div class="card"><h2>{{ stats.appointments }}</h2><p>Appointments</p></div>
+</div>
+
+<h2>Upcoming Appointments</h2>
+<table>
+    <tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Status</th></tr>
+    {% for a in upcoming %}
+    <tr>
+        <td>{{ a.appointment_date }}</td>
+        <td>{{ a.patient_name }}</td>
+        <td>{{ a.doctor_name }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No upcoming appointments.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
